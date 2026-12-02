@@ -40,12 +40,10 @@
     t.src=v;s=b.getElementsByTagName(e)[0];
     s.parentNode.insertBefore(t,s)}(window, document,'script',
     'https://connect.facebook.net/en_US/fbevents.js');
+    try { fbq('consent', localStorage.getItem('cookieConsent') === 'true' ? 'grant' : 'revoke'); } catch (e) { fbq('consent', 'revoke'); }
     fbq('init', '3837141066550300');
     fbq('track', 'PageView');
     </script>
-    <noscript><img height="1" width="1" style="display:none"
-    src="https://www.facebook.com/tr?id=3837141066550300&ev=PageView&noscript=1"
-    /></noscript>
     <!-- End Meta Pixel Code -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Alpine.js -->
@@ -157,7 +155,7 @@
             'ad_storage': 'denied',
             'ad_user_data': 'denied',
             'ad_personalization': 'denied',
-            'analytics_storage': 'granted',
+            'analytics_storage': (function(){try{return localStorage.getItem('cookieConsent')==='true'?'granted':'denied'}catch(e){return 'denied'}})(),
             'wait_for_update': 500
         });
         gtag('js', new Date());

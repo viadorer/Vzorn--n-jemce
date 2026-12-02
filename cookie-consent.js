@@ -1,3 +1,10 @@
+// Google Consent Mode v2: analytika je ve výchozím stavu zakázaná, povolí se až po souhlasu.
+function nastavSouhlasGA(povoleno) {
+    if (typeof gtag === 'function') {
+        gtag('consent', 'update', { 'analytics_storage': povoleno ? 'granted' : 'denied' });
+    }
+}
+
 document.addEventListener('DOMContentLoaded', function() {
     // Kontrola, zda uživatel již dal souhlas s cookies
     if (localStorage.getItem('cookieConsent') !== 'true') {
@@ -65,6 +72,7 @@ function acceptCookies() {
     
     // Povolit Google Analytics
     window['ga-disable-G-CEGZ6Y8BJW'] = false;
+    nastavSouhlasGA(true);
     
     // Povolit Facebook Pixel
     if (typeof fbq === 'function') {
@@ -78,6 +86,7 @@ function declineCookies() {
     
     // Zakázat Google Analytics
     window['ga-disable-G-CEGZ6Y8BJW'] = true;
+    nastavSouhlasGA(false);
     
     // Zakázat Facebook Pixel
     if (typeof fbq === 'function') {

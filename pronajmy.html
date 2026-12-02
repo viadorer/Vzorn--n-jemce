@@ -60,12 +60,14 @@
             'ad_storage': 'denied',
             'ad_user_data': 'denied',
             'ad_personalization': 'denied',
-            'analytics_storage': 'granted',
+            'analytics_storage': (function(){try{return localStorage.getItem('cookieConsent')==='true'?'granted':'denied'}catch(e){return 'denied'}})(),
             'wait_for_update': 500
         });
         gtag('js', new Date());
         gtag('config', 'G-CEGZ6Y8BJW', { 'anonymize_ip': true });
     </script>
+    <!-- Lišta souhlasu s cookies (GA a Pixel až po souhlasu) -->
+    <script src="/cookie-consent.js" defer></script>
     <!-- BreadcrumbList schema -->
     <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
