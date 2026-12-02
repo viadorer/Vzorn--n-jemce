@@ -78,7 +78,7 @@ Poslední aktualizace: 2026-09-09.
 ## FAQ — nejčastější dotazy majitelů
 
 ### Kolik budu dostávat s jistým nájmem?
-Jistý nájem je typicky 80–90 % tržního nájmu (u průměrného bytu 2+kk v Praze za 24 000 Kč tržního nájmu tedy 19 500–21 800 Kč). Rozdíl 15–20 % pokrývá kompletní správu, právní ochranu, technický servis a účetní evidenci (souhrnná tržní hodnota 120–140 000 Kč/rok), plus rezervu na výpadky. Konkrétní částku pro konkrétní byt vypočítáváme na osobní schůzce po prohlídce.
+Jistý nájem je obvykle 80–85 % tržního nájmu (u průměrného bytu 2+kk v Praze za 24 000 Kč tržního nájmu tedy 19 200–20 400 Kč). Rozdíl 15–20 % pokrývá kompletní správu, právní ochranu, technický servis a účetní evidenci (souhrnná tržní hodnota 120–140 000 Kč/rok), plus rezervu na výpadky. Konkrétní částku pro konkrétní byt vypočítáváme na osobní schůzce po prohlídce.
 
 ### Co když si to majitel rozmyslí a chce byt zpátky?
 3 měsíce výpověď z jeho strany, bez důvodu, bez penále. To je stejná lhůta, kterou dává občanský zákoník u běžného nájemníka (§ 2288). Majitel neztrácí flexibilitu, získává jen jistotu příjmu.
@@ -86,7 +86,7 @@ Jistý nájem je typicky 80–90 % tržního nájmu (u průměrného bytu 2+kk v
 ### Co když nájemník poškodí byt víc, než pokryje kauce?
 Škody nad rámec běžného opotřebení hradí přímo Infinity Loop, s.r.o. Kauce je jen záloha. Předávací a odchodový protokol vypracovává technik s časovou fotodokumentací a majitel má 30 dní na reklamaci.
 
-### Není to drahé, 15–20 % z nájmu?
+### Není to drahé, dostanu jen 80–85 % tržního nájmu?
 Za rozdíl 15–20 % z nájmu majitel nemá: 60 000 Kč/rok rizika ušlého nájemného, 24 000 Kč advokáta, 30 000 Kč správy, 8 000 Kč účetní — plus rezervu ~350 000 Kč pro případ neplatiče. U většiny bytů vyjde náš odečet levněji než součet služeb, které by si majitel sháněl sám.
 
 ### Co když Vzorný nájemce / PTF reality zkrachuje?

@@ -90,7 +90,7 @@
         },
         {
           "@type": "Question",
-          "name": "Není to drahé? Vezmete si 15–20 % z nájmu.",
+          "name": "Není to drahé? Dostanu jen 80–85 % tržního nájmu.",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Za to nemáte 60 000 Kč ročně rizika ušlého nájemného, 24 000 Kč advokáta, 30 000 Kč správy, 8 000 Kč účetní. U většiny bytů vyjde náš odečet levněji než součet služeb, které byste sháněli sami — plus 350 000 Kč rezerva pro případ neplatiče, kterou nemusíte držet."
@@ -632,7 +632,7 @@
                     <div class="md:col-span-5 md:text-right">
                         <div class="text-xs uppercase tracking-widest text-slate-400 mb-1">Vy platíte</div>
                         <div class="text-2xl md:text-3xl font-semibold serif text-[#E63946]">rozdíl 15–20 % z nájmu</div>
-                        <div class="text-xs text-slate-400 mt-1">konkrétní částku pro váš byt spočítáme na schůzce</div>
+                        <div class="text-xs text-slate-400 mt-1">dostáváte obvykle 80–85 % tržního nájmu, konkrétní částku pro váš byt spočítáme na schůzce</div>
                     </div>
                 </div>
             </div>
@@ -787,7 +787,7 @@
                     <span class="serif italic font-medium text-[#E63946]">Ne v marketingu — ve smlouvě.</span>
                 </h2>
                 <p class="text-lg text-slate-600 leading-relaxed">
-                    Konkurence slibuje slovy. My závazky přímo ve smlouvě — konkrétní termín platby, konkrétní penále za prodlení, konkrétní výpovědní lhůta. Přečtete si to a podepíšete.
+                    Konkurence slibuje slovy. My závazky přímo ve smlouvě — konkrétní termín platby, konkrétní pravidla pro škody, konkrétní výpovědní lhůta. Přečtete si to a podepíšete.
                 </p>
             </div>
 
@@ -816,7 +816,7 @@
             </div>
 
             <p class="text-center text-sm text-slate-500 mt-10 max-w-2xl mx-auto italic">
-                Konkurence: „100 % garance nájmu". My: konkrétní termín, konkrétní penále, konkrétní výpovědní lhůta. Vidíte to černé na bílém před podpisem.
+                Konkurence: „100 % garance nájmu". My: konkrétní termín, konkrétní pravidla pro škody, konkrétní výpovědní lhůta. Vidíte to černé na bílém před podpisem.
             </p>
         </div>
     </section>
@@ -1244,7 +1244,7 @@
 
             <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
                 <button @click="activeQuestion = (activeQuestion === 3 ? null : 3)" class="flex justify-between items-center w-full px-6 py-5 text-left">
-                    <span class="text-base md:text-lg font-semibold text-slate-900">Není to drahé? Vezmete si 15–20 % z nájmu.</span>
+                    <span class="text-base md:text-lg font-semibold text-slate-900">Není to drahé? Dostanu jen 80–85 % tržního nájmu.</span>
                     <svg :class="{'rotate-180': activeQuestion === 3}" class="w-5 h-5 transform transition-transform text-slate-400 flex-shrink-0 ml-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                 </button>
                 <div x-show="activeQuestion === 3" x-transition class="px-6 pb-5 -mt-1">

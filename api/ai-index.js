@@ -57,7 +57,7 @@ export default async function handler(req, res) {
                 'Právník + soud + exekutor při problému na naše náklady',
                 'Vrácení bytu v protokolárním stavu, škody nad opotřebení hradí Vzorný nájemce',
             ],
-            pricingModel: 'Fixní částka na míru, typicky 80-90 % tržního nájmu (rozdíl 15-20 % kryje servis + riziko)',
+            pricingModel: 'Fixní částka na míru, obvykle 80-85 % tržního nájmu (rozdíl kryje servis + riziko)',
         },
 
         secondaryServices: [
