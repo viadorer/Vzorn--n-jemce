@@ -35,6 +35,19 @@ function createAccessToken(email) {
     return { token: `${exp}.${sig}`, exp };
 }
 
+// ---- Rate limit (module-level, per instance) ----
+// Žádost o odkaz posílá e-mail přes Brevo na libovolnou adresu: bez limitu
+// by šla zneužít k rozesílání a k vyčerpání kvóty.
+const RL_IP_PER_HOUR = parseInt(process.env.PREVERIT_ACCESS_RL_IP_PER_HOUR || '10', 10);
+const RL_EMAIL_PER_DAY = parseInt(process.env.PREVERIT_ACCESS_RL_EMAIL_PER_DAY || '3', 10);
+const _rlHits = new Map();
+function rlCheck(key, windowMs, max) {
+    const now = Date.now();
+    const hits = (_rlHits.get(key) || []).filter(t => now - t < windowMs);
+    if (hits.length >= max) { _rlHits.set(key, hits); return false; }
+    hits.push(now); _rlHits.set(key, hits); return true;
+}
+
 export default async function handler(req, res) {
     if (req.method !== 'POST') {
         res.setHeader('Allow', 'POST');
@@ -49,6 +62,11 @@ export default async function handler(req, res) {
 
     if (!isValidEmail(email)) {
         return res.status(400).json({ ok: false, message: 'Zadejte prosím platnou e-mailovou adresu.' });
+    }
+
+    const clientIp = String(req.headers['x-forwarded-for'] || req.headers['x-real-ip'] || 'unknown').split(',')[0].trim();
+    if (!rlCheck(`ip:${clientIp}`, 3600 * 1000, RL_IP_PER_HOUR) || !rlCheck(`email:${email.toLowerCase()}`, 24 * 3600 * 1000, RL_EMAIL_PER_DAY)) {
+        return res.status(429).json({ ok: false, message: 'Příliš mnoho žádostí o odkaz. Zkuste to prosím později, nebo napište na kontakt@vzornynajemce.cz.' });
     }
 
     const { token, exp } = createAccessToken(email);

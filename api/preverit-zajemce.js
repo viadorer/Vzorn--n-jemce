@@ -169,6 +169,16 @@ export default async function handler(req, res) {
     accessVerified = true;
   }
 
+  // Formulář je v UI dostupný jen přes přístupový odkaz z e-mailu. Bez platného
+  // tokenu by šlo endpoint volat přímo a obejít e-mailovou bránu (ISPIS kredit).
+  // Vypnout jde jen vědomě: PREVERIT_REQUIRE_TOKEN=0.
+  if (!accessVerified && process.env.PREVERIT_REQUIRE_TOKEN !== '0') {
+    return res.status(401).json({
+      error: 'Chybí přístupový odkaz',
+      details: ['Prověření spustíte přes odkaz, který vám pošleme e-mailem na /preverit-zajemce.']
+    });
+  }
+
   if (errors.length) {
     return res.status(400).json({ error: 'Validační chyba', details: errors });
   }
